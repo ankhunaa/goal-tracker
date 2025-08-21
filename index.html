@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goal Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      padding: 50px;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    input {
+      width: 70%;
+      padding: 10px;
+      margin-right: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    li.done span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .actions button {
+      margin-left: 5px;
+      background: #f44336;
+    }
+    .actions .done-btn {
+      background: #2196F3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Goal Tracker</h1>
+    <div class="input-area">
+      <input type="text" id="goalInput" placeholder="Add a new goal...">
+      <button id="addBtn">Add</button>
+    </div>
+    <ul id="goalList"></ul>
+  </div>
+
+  <script>
+    const goalInput = document.getElementById('goalInput');
+    const addBtn = document.getElementById('addBtn');
+    const goalList = document.getElementById('goalList');
+
+    addBtn.addEventListener('click', () => {
+      const goalText = goalInput.value.trim();
+      if (!goalText) return;
+
+      const li = document.createElement('li');
+      const span = document.createElement('span');
+      span.textContent = goalText;
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const doneBtn = document.createElement('button');
+      doneBtn.textContent = 'Done';
+      doneBtn.className = 'done-btn';
+      doneBtn.addEventListener('click', () => {
+        li.classList.toggle('done');
+      });
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.addEventListener('click', () => {
+        goalList.removeChild(li);
+      });
+
+      actions.appendChild(doneBtn);
+      actions.appendChild(deleteBtn);
+
+      li.appendChild(span);
+      li.appendChild(actions);
+      goalList.appendChild(li);
+
+      goalInput.value = '';
+    });
+
+    goalInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addBtn.click();
+    });
+  </script>
+
+</body>
+</html>
